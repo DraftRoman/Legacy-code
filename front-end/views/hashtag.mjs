@@ -17,8 +17,7 @@ import {createHeading} from "../components/heading.mjs";
 function hashtagView(hashtag) {
   destroy();
 
-  apiService.getBloomsByHashtag(hashtag);
-
+  apiService.getBloomsByHashtag(hashtag).then((blooms) => {
   renderOne(
     state.isLoggedIn,
     getLogoutContainer(),
@@ -36,7 +35,7 @@ function hashtagView(hashtag) {
   );
   document
     .querySelector("[data-action='login']")
-    ?.addEventListener("click", handleLogin);
+    ?.addEventListener("submit", handleLogin);
 
   renderOne(
     state.currentHashtag,
@@ -50,6 +49,7 @@ function hashtagView(hashtag) {
     "bloom-template",
     createBloom
   );
+  });
 }
 
 export {hashtagView};
